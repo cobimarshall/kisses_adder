@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BABE 356x</title>
+<style>
+html, body {
+min-height: 100vh;
+margin: 0;
+}
+body {
+font-family: sans-serif;
+padding: 20px;
+text-align: center;
+color: white;
+background: linear-gradient(
+180deg,
+#1e88e5 0%,
+#43a047 25%,
+#ffffff 50%,
+#800020 75%,
+#ff69b4 100%
+);
+box-sizing: border-box;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.card {
+width: 100%;
+max-width: 420px;
+background: rgba(18, 18, 18, 0.78);
+padding: 22px 18px;
+border-radius: 16px;
+box-sizing: border-box;
+}
+h2 { margin-top: 0; }
+.contact { font-size: 15px; color: #ff80ab; margin-bottom: 14px; }
+input { width: 100%; padding: 14px; font-size: 16px; border-radius: 10px; border: none; margin-bottom: 14px; box-sizing: border-box; }
+button { width: 100%; padding: 15px; font-size: 16px; border-radius: 10px; border: none; font-weight: bold; margin-bottom: 12px; }
+#waBtn { background: #25d366; color: #000; }
+#smsBtn { background: #4285f4; color: #fff; }
+#status { color: #ff9800; font-size: 14px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="card">
+<h2>356x Sender</h2>
+<div class="contact">To: ❤️❣️BABE 😍-💖-💗</div>
+<input type="text" id="msg" placeholder="Type message...">
+<button type="button" id="waBtn">Open WhatsApp Chat</button>
+<button type="button" id="smsBtn">Open Google Messages Chat</button>
+<p id="status"></p>
+</div>
+
+<script>
+(function () {
+// Test placeholder: UK number 07387 070888 -> 447387070888 for WhatsApp
+const WA_PHONE = "447387070888";
+const SMS_PHONE = "07387070888";
+const KISSES = "x".repeat(356);
+
+const msgEl = document.getElementById("msg");
+const statusEl = document.getElementById("status");
+const waBtn = document.getElementById("waBtn");
+const smsBtn = document.getElementById("smsBtn");
+
+function getText() {
+const typed = msgEl.value.trim();
+return typed ? typed + " " + KISSES : KISSES;
+}
+
+waBtn.addEventListener("click", function () {
+const encoded = encodeURIComponent(getText());
+window.location.href = "https://wa.me/" + WA_PHONE + "?text=" + encoded;
+});
+
+smsBtn.addEventListener("click", function () {
+const encoded = encodeURIComponent(getText());
+window.location.href = "sms:" + SMS_PHONE + "?body=" + encoded;
+});
+})();
+</script>
+</body>
+</html>
